@@ -1,6 +1,6 @@
 # UnityAuthCore
 
-Backend-agnostic authentication, account lifecycle, and typed REST API framework for Unity 6. It separates HTTP transport, auth backend adapters, encrypted token storage, and Unity Multiplayer connection approval so teams can connect to a self-hosted server or BaaS (Supabase, Firebase, PlayFab, Steam, or custom APIs) without coupling gameplay or UI code to one vendor.
+Backend-agnostic authentication, account lifecycle, and typed REST API framework for Unity. It separates HTTP transport, auth backend adapters, encrypted token storage, and Unity Multiplayer connection approval so teams can connect to a self-hosted server or BaaS (Supabase, Firebase, PlayFab, Steam, or custom APIs) without coupling gameplay or UI code to one vendor.
 
 ## Features
 
