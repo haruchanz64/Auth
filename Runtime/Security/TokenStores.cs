@@ -4,10 +4,10 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using UnityAuthCore.Core;
+using Haru.Auth.Core;
 using UnityEngine;
 
-namespace UnityAuthCore.Security
+namespace Haru.Auth.Security
 {
     /// <summary>
     /// Volatile <see cref="ITokenStore"/> that clones and holds the active <see cref="AuthSession"/> in memory only.
@@ -63,7 +63,7 @@ namespace UnityAuthCore.Security
                 : filePath;
 
             string effectiveSecret = string.IsNullOrEmpty(passphrase)
-                ? $"{Application.identifier}:{SystemInfo.deviceUniqueIdentifier}:UnityAuthCore.v1"
+                ? $"{Application.identifier}:{SystemInfo.deviceUniqueIdentifier}:Haru.Auth.v1"
                 : passphrase;
 
             using (var sha = SHA256.Create())

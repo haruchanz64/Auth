@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Threading;
 using System.Threading.Tasks;
-using UnityAuthCore.Core;
+using Haru.Auth.Core;
 using UnityEngine;
 
-namespace UnityAuthCore.Http
+namespace Haru.Auth.Http
 {
     /// <summary>
     /// Typed HTTP API client with interceptor pipeline, exponential backoff retries,

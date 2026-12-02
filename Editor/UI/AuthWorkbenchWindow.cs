@@ -1,19 +1,19 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using UnityAuthCore.Backends;
-using UnityAuthCore.Config;
-using UnityAuthCore.Core;
-using UnityAuthCore.Engine;
-using UnityAuthCore.Http;
-using UnityAuthCore.Multiplayer;
-using UnityAuthCore.Security;
+using Haru.Auth.Backends;
+using Haru.Auth.Config;
+using Haru.Auth.Core;
+using Haru.Auth.Engine;
+using Haru.Auth.Http;
+using Haru.Auth.Multiplayer;
+using Haru.Auth.Security;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace UnityAuthCore.Editor.UI
+namespace Haru.Auth.Editor.UI
 {
     /// <summary>
     /// Four-tab UI Toolkit Editor workbench for exercising authentication flows, inspecting JWT claims,
@@ -47,10 +47,10 @@ namespace UnityAuthCore.Editor.UI
         /// <summary>
         /// Opens or focuses the Auth and API Console Editor window in its default sandbox mode.
         /// </summary>
-        [MenuItem("Tools/HaruChanZ64/Networking/UnityAuthCore/Auth and API Console", false, 146)]
+        [MenuItem("Tools/Haru/Networking/Auth/Auth and API Console", false, 146)]
         public static void OpenWindow()
         {
-            var win = GetWindow<AuthWorkbenchWindow>("UnityAuthCore Console");
+            var win = GetWindow<AuthWorkbenchWindow>("Haru.Auth Console");
             win.minSize = new Vector2(380, 360);
             win.Show();
         }
@@ -61,7 +61,7 @@ namespace UnityAuthCore.Editor.UI
         /// <param name="config">Framework configuration asset to bind to the console session.</param>
         public static void OpenWithConfig(AuthFrameworkConfig config)
         {
-            var win = GetWindow<AuthWorkbenchWindow>("UnityAuthCore Console");
+            var win = GetWindow<AuthWorkbenchWindow>("Haru.Auth Console");
             win.minSize = new Vector2(380, 360);
             win._configAsset = config;
             win.RebuildClient();
@@ -87,7 +87,7 @@ namespace UnityAuthCore.Editor.UI
             root.AddToClassList("uac-root");
 
             var uss = AssetDatabase.LoadAssetAtPath<StyleSheet>(
-                "Packages/com.haruchanz64.unity-auth-core/Editor/UI/AuthWorkbenchStyles.uss");
+                "Packages/com.haruchanz64.auth/Editor/UI/AuthWorkbenchStyles.uss");
             if (uss != null) root.styleSheets.Add(uss);
 
             // Header
@@ -99,7 +99,7 @@ namespace UnityAuthCore.Editor.UI
             titleBox.style.flexShrink = 1;
             titleBox.style.minWidth = 180;
             titleBox.style.marginRight = 8;
-            var title = new Label("UnityAuthCore — Auth & API Console");
+            var title = new Label("Haru.Auth — Auth & API Console");
             title.AddToClassList("uac-title");
             var sub = new Label("Backend-Agnostic Auth Framework | Single-Flight 401 Refresh | Multiplayer Ticket Verifier");
             sub.AddToClassList("uac-subtitle");

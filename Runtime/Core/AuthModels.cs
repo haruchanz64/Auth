@@ -2,14 +2,14 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace UnityAuthCore.Core
+namespace Haru.Auth.Core
 {
     /// <summary>
-    /// Selects which backend execution path <see cref="UnityAuthCore.Config.AuthFrameworkConfig"/> creates.
+    /// Selects which backend execution path <see cref="Haru.Auth.Config.AuthFrameworkConfig"/> creates.
     /// </summary>
     public enum AuthBackendMode
     {
-        /// <summary>Uses the in-process <see cref="UnityAuthCore.Backends.MockAuthTransport"/> with no network calls.</summary>
+        /// <summary>Uses the in-process <see cref="Haru.Auth.Backends.MockAuthTransport"/> with no network calls.</summary>
         MockInProcess = 0,
         /// <summary>Connects over HTTP/HTTPS to a REST backend matching the OpenAPI v1 contract.</summary>
         RestEndpoint = 1,
@@ -112,7 +112,7 @@ namespace UnityAuthCore.Core
     }
 
     /// <summary>
-    /// Decoded JWT header and payload claims produced by <see cref="UnityAuthCore.Security.JwtUtility"/>.
+    /// Decoded JWT header and payload claims produced by <see cref="Haru.Auth.Security.JwtUtility"/>.
     /// </summary>
     [Serializable]
     public sealed class JwtClaims
@@ -269,7 +269,7 @@ namespace UnityAuthCore.Core
         public string JsonBody { get; set; }
         /// <summary>Case-insensitive HTTP headers sent with the request.</summary>
         public Dictionary<string, string> Headers { get; } = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        /// <summary>When true, <see cref="UnityAuthCore.Http.BearerAuthInterceptor"/> attaches the current Bearer token and 401 responses trigger single-flight refresh.</summary>
+        /// <summary>When true, <see cref="Haru.Auth.Http.BearerAuthInterceptor"/> attaches the current Bearer token and 401 responses trigger single-flight refresh.</summary>
         public bool RequiresAuth { get; set; }
         /// <summary>When true, <see cref="IRetryPolicy"/> implementations should not retry transient failures on this request.</summary>
         public bool SkipRetry { get; set; }
@@ -300,7 +300,7 @@ namespace UnityAuthCore.Core
     }
 
     /// <summary>
-    /// Diagnostic snapshot of a completed HTTP request recorded by <see cref="UnityAuthCore.Http.ApiHttpClient"/>.
+    /// Diagnostic snapshot of a completed HTTP request recorded by <see cref="Haru.Auth.Http.ApiHttpClient"/>.
     /// </summary>
     [Serializable]
     public sealed class ApiTraceEntry

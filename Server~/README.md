@@ -1,4 +1,4 @@
-# UnityAuthCore Reference Auth Server (Optional)
+# Haru.Auth Reference Auth Server (Optional)
 
 Optional self-hosted reference backend implementing the [OpenAPI 3.0 contract](../Docs~/openapi.yaml). You can deploy it directly with Docker or replace it with any ASP.NET Core, Go, Node.js, Python, Supabase, or Firebase backend through `IAuthBackendAdapter`.
 

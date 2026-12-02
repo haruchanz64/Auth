@@ -1,8 +1,8 @@
 {
-  "name": "com.haruchanz64.unity-auth-core",
+  "name": "com.haruchanz64.auth",
   "version": "1.0.1",
-  "displayName": "UnityAuthCore",
-  "description": "Backend-agnostic authentication, account lifecycle, and typed REST API framework for Unity with single-flight 401 refresh, pluggable IAuthBackendAdapter, Unity Multiplayer connection approval validation, UI Toolkit console, OpenAPI 3.0 spec, and an optional Dockerized reference server.",
+  "displayName": "Haru Auth",
+  "description": "Backend-agnostic Unity authentication and typed REST client with pluggable IAuthBackendAdapter, single-flight 401 refresh, multiplayer connection approval, OpenAPI 3.0 spec, and Docker server.",
   "unity": "6000.0",
   "license": "MIT",
   "keywords": [
@@ -22,13 +22,13 @@
   },
   "samples": [
     {
-      "displayName": "Backend Adapters (Supabase, Firebase, Custom)",
-      "description": "Starter IAuthBackendAdapter implementations showing how to connect UnityAuthCore to Supabase, Firebase, or custom backends.",
+      "displayName": "Haru Auth",
+      "description": "Backend-agnostic Unity authentication and typed REST client with pluggable IAuthBackendAdapter, single-flight 401 refresh, multiplayer connection approval, OpenAPI 3.0 spec, and Docker server.",
       "path": "Samples~/BackendAdapters"
     },
     {
-      "displayName": "Multiplayer Authenticators (NGO, Mirror, FishNet)",
-      "description": "Examples wiring MultiplayerAuthBridge into Netcode for GameObjects, Mirror, and FishNet connection approval.",
+      "displayName": "Haru Auth",
+      "description": "Backend-agnostic Unity authentication and typed REST client with pluggable IAuthBackendAdapter, single-flight 401 refresh, multiplayer connection approval, OpenAPI 3.0 spec, and Docker server.",
       "path": "Samples~/MultiplayerAdapters"
     }
   ]

@@ -1,11 +1,11 @@
 {
-    "name": "UnityAuthCore.Editor.Tests",
-    "rootNamespace": "UnityAuthCore.Tests",
+    "name": "Haru.Auth.Editor.Tests",
+    "rootNamespace": "Haru.Auth.Tests",
     "references": [
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
-        "UnityAuthCore.Runtime",
-        "UnityAuthCore.Editor"
+        "Haru.Auth.Runtime",
+        "Haru.Auth.Editor"
     ],
     "includePlatforms": [
         "Editor"

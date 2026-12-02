@@ -1,7 +1,7 @@
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace UnityAuthCore.Core
+namespace Haru.Auth.Core
 {
     /// <summary>
     /// Low-level HTTP transport contract (UnityWebRequest by default, or MockAuthTransport in tests).

@@ -1,12 +1,12 @@
-using UnityAuthCore.Backends;
-using UnityAuthCore.Core;
-using UnityAuthCore.Engine;
-using UnityAuthCore.Http;
-using UnityAuthCore.Multiplayer;
-using UnityAuthCore.Security;
+using Haru.Auth.Backends;
+using Haru.Auth.Core;
+using Haru.Auth.Engine;
+using Haru.Auth.Http;
+using Haru.Auth.Multiplayer;
+using Haru.Auth.Security;
 using UnityEngine;
 
-namespace UnityAuthCore.Config
+namespace Haru.Auth.Config
 {
     /// <summary>
     /// Selects how a dedicated server or host verifies client access tokens during multiplayer connection approval.
@@ -23,7 +23,7 @@ namespace UnityAuthCore.Config
     /// Designer and DevOps-configurable framework settings asset.
     /// Supports in-process Mock mode, any REST/Docker backend via <see cref="RestEndpointMap"/>, or custom <see cref="IAuthBackendAdapter"/> injection.
     /// </summary>
-    [CreateAssetMenu(fileName = "AuthFrameworkConfig", menuName = "UnityAuthCore/Auth Framework Config", order = 100)]
+    [CreateAssetMenu(fileName = "AuthFrameworkConfig", menuName = "Haru/Auth/Auth Framework Config", order = 100)]
     public class AuthFrameworkConfig : ScriptableObject
     {
         /// <summary>Active backend mode determining whether to wire <see cref="MockAuthTransport"/>, REST endpoints, or a custom adapter.</summary>

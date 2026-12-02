@@ -3,16 +3,16 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using NUnit.Framework;
-using UnityAuthCore.Backends;
-using UnityAuthCore.Components;
-using UnityAuthCore.Core;
-using UnityAuthCore.Engine;
-using UnityAuthCore.Http;
-using UnityAuthCore.Multiplayer;
-using UnityAuthCore.Security;
+using Haru.Auth.Backends;
+using Haru.Auth.Components;
+using Haru.Auth.Core;
+using Haru.Auth.Engine;
+using Haru.Auth.Http;
+using Haru.Auth.Multiplayer;
+using Haru.Auth.Security;
 using UnityEngine;
 
-namespace UnityAuthCore.Tests
+namespace Haru.Auth.Tests
 {
     public sealed class UnityAuthCoreTests
     {

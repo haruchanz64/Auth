@@ -1,12 +1,8 @@
 {
-    "name": "UnityAuthCore.Editor",
-    "rootNamespace": "UnityAuthCore.Editor",
-    "references": [
-        "UnityAuthCore.Runtime"
-    ],
-    "includePlatforms": [
-        "Editor"
-    ],
+    "name": "Haru.Auth.Runtime",
+    "rootNamespace": "Haru.Auth",
+    "references": [],
+    "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
     "overrideReferences": false,

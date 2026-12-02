@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Text;
-using UnityAuthCore.Core;
+using Haru.Auth.Core;
 using UnityEngine;
 
-namespace UnityAuthCore.Security
+namespace Haru.Auth.Security
 {
     /// <summary>
     /// Pure C# JWT utilities: Base64Url encoding, claims decoding, HS256 signing,

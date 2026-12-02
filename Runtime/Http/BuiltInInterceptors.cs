@@ -1,9 +1,9 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
-using UnityAuthCore.Core;
+using Haru.Auth.Core;
 
-namespace UnityAuthCore.Http
+namespace Haru.Auth.Http
 {
     /// <summary>
     /// Interceptor that injects a unique <c>X-Request-Id</c> correlation header onto outgoing requests when not already set.

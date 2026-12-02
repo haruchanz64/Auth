@@ -1,10 +1,10 @@
-using UnityAuthCore.Config;
-using UnityAuthCore.Editor.UI;
+using Haru.Auth.Config;
+using Haru.Auth.Editor.UI;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine.UIElements;
 
-namespace UnityAuthCore.Editor.Inspectors
+namespace Haru.Auth.Editor.Inspectors
 {
     /// <summary>
     /// Custom UI Toolkit inspector for <see cref="AuthFrameworkConfig"/> that adds a shortcut button

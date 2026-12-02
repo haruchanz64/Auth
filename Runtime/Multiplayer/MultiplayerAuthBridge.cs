@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using UnityAuthCore.Core;
-using UnityAuthCore.Security;
+using Haru.Auth.Core;
+using Haru.Auth.Security;
 using UnityEngine;
 
-namespace UnityAuthCore.Multiplayer
+namespace Haru.Auth.Multiplayer
 {
     /// <summary>
     /// Wire-ready connection payload sent by game clients during NGO ConnectionApproval,

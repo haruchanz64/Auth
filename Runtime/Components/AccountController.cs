@@ -1,13 +1,13 @@
 using System;
 using System.Threading.Tasks;
-using UnityAuthCore.Config;
-using UnityAuthCore.Core;
-using UnityAuthCore.Engine;
-using UnityAuthCore.Multiplayer;
+using Haru.Auth.Config;
+using Haru.Auth.Core;
+using Haru.Auth.Engine;
+using Haru.Auth.Multiplayer;
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace UnityAuthCore.Components
+namespace Haru.Auth.Components
 {
     /// <summary>Serializable <see cref="UnityEvent{T0}"/> carrying an <see cref="AuthSession"/> payload.</summary>
     [Serializable] public sealed class AuthSessionUnityEvent : UnityEvent<AuthSession> { }

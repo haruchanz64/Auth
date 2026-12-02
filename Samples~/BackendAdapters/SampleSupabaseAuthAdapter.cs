@@ -2,14 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
-using UnityAuthCore.Core;
-using UnityAuthCore.Http;
+using Haru.Auth.Core;
+using Haru.Auth.Http;
 using UnityEngine;
 
-namespace UnityAuthCore.Samples.Backends
+namespace Haru.Auth.Samples.Backends
 {
     /// <summary>
-    /// Starter IAuthBackendAdapter connecting UnityAuthCore directly to Supabase Auth (GoTrue REST API).
+    /// Starter IAuthBackendAdapter connecting Haru.Auth directly to Supabase Auth (GoTrue REST API).
     /// Import this sample and inject it into AccountController.ConfigureCustomAdapter(...) or new AuthClient(...).
     /// </summary>
     public sealed class SampleSupabaseAuthAdapter : IAuthBackendAdapter

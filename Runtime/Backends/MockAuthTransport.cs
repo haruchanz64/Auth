@@ -3,14 +3,14 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
-using UnityAuthCore.Core;
-using UnityAuthCore.Security;
+using Haru.Auth.Core;
+using Haru.Auth.Security;
 using UnityEngine;
 
-namespace UnityAuthCore.Backends
+namespace Haru.Auth.Backends
 {
     /// <summary>
-    /// Full in-process mock HTTP server implementing the UnityAuthCore OpenAPI v1 contract:
+    /// Full in-process mock HTTP server implementing the Haru.Auth OpenAPI v1 contract:
     /// HS256 JWT minting, rotating refresh tokens with reuse-detection family revocation,
     /// guest-to-email upgrade, token introspection, and fault injection for tests and Editor console.
     /// </summary>

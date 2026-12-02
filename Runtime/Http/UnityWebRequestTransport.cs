@@ -3,10 +3,10 @@ using System.Diagnostics;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using UnityAuthCore.Core;
+using Haru.Auth.Core;
 using UnityEngine.Networking;
 
-namespace UnityAuthCore.Http
+namespace Haru.Auth.Http
 {
     /// <summary>
     /// Default live HTTP/HTTPS transport powered by <see cref="UnityWebRequest"/>.

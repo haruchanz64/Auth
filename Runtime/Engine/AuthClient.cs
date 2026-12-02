@@ -1,12 +1,12 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
-using UnityAuthCore.Backends;
-using UnityAuthCore.Core;
-using UnityAuthCore.Http;
-using UnityAuthCore.Security;
+using Haru.Auth.Backends;
+using Haru.Auth.Core;
+using Haru.Auth.Http;
+using Haru.Auth.Security;
 
-namespace UnityAuthCore.Engine
+namespace Haru.Auth.Engine
 {
     /// <summary>
     /// High-level backend-agnostic authentication and session manager.
