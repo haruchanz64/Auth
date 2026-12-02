@@ -23,7 +23,7 @@ namespace Haru.Auth.Config
     /// Designer and DevOps-configurable framework settings asset.
     /// Supports in-process Mock mode, any REST/Docker backend via <see cref="RestEndpointMap"/>, or custom <see cref="IAuthBackendAdapter"/> injection.
     /// </summary>
-    [CreateAssetMenu(fileName = "AuthFrameworkConfig", menuName = "Haru/Auth/Auth Framework Config", order = 100)]
+    [CreateAssetMenu(fileName = "AuthFrameworkConfig", menuName = "Auth/Auth Framework Config", order = 100)]
     public class AuthFrameworkConfig : ScriptableObject
     {
         /// <summary>Active backend mode determining whether to wire <see cref="MockAuthTransport"/>, REST endpoints, or a custom adapter.</summary>

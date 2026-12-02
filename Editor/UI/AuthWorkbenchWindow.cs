@@ -47,7 +47,7 @@ namespace Haru.Auth.Editor.UI
         /// <summary>
         /// Opens or focuses the Auth and API Console Editor window in its default sandbox mode.
         /// </summary>
-        [MenuItem("Tools/Haru/Networking/Auth/Auth and API Console", false, 146)]
+        [MenuItem("Tools/Auth/Auth and API Console", false, 146)]
         public static void OpenWindow()
         {
             var win = GetWindow<AuthWorkbenchWindow>("Haru.Auth Console");

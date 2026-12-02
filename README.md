@@ -10,7 +10,7 @@ Backend-agnostic authentication, account lifecycle, and typed REST API framework
 - **Pure C# JWT utilities and encrypted token storage:** Includes RFC 7515 Base64Url helpers, claims decoding, HS256 signing, and constant-time HS256 verification (`JwtUtility`), plus `InMemoryTokenStore` and `EncryptedFileTokenStore` (AES-256-CBC with Encrypt-then-MAC HMAC-SHA256 tamper rejection).
 - **Unity Multiplayer connection approval (`MultiplayerAuthBridge`):** Transport-agnostic UTF-8 `MultiplayerAuthTicket` serialization compatible with Netcode for GameObjects (`ConnectionData`), Mirror, and FishNet, paired with dedicated-server validators (`LocalHs256JwtValidator`, `RemoteIntrospectionValidator`), optional client version enforcement, and an active `clientId` to `accountId` registry with duplicate-login control.
 - **Scene and Canvas component (`AccountController`):** Drop-in `MonoBehaviour` exposing Inspector-bindable `UnityEvent` hooks (`onSignedIn`, `onSignedOut`, `onSessionRefreshed`, `onProfileUpdated`, `onAuthError`, `onBusyStateChanged`), zero-argument button helpers (`SignInAsGuest`, `SignOut`), and runtime custom adapter injection.
-- **UI Toolkit console and inspector:** Four-tab `AuthWorkbenchWindow` (**Tools > Haru > Networking > Auth > Auth and API Console**) for testing auth flows, inspecting decoded JWT claims, triggering 3-way concurrent `401` refresh tests, verifying multiplayer tickets, and reviewing live HTTP traces, plus a custom `AuthFrameworkConfigInspector`.
+- **UI Toolkit console and inspector:** Four-tab `AuthWorkbenchWindow` (**Tools > Auth > Auth and API Console**) for testing auth flows, inspecting decoded JWT claims, triggering 3-way concurrent `401` refresh tests, verifying multiplayer tickets, and reviewing live HTTP traces, plus a custom `AuthFrameworkConfigInspector`.
 - **Optional Dockerized reference server and OpenAPI 3.0 contract:** Ships [Docs~/openapi.yaml](Docs~/openapi.yaml) alongside a self-contained Node.js 22 LTS reference backend in [Server~/](Server~/README.md) (`scrypt` salted password hashing, rotating refresh tokens with reuse-detection family revocation, per-IP rate limiting, and `/v1/auth/introspect`).
 
 ## Requirements
@@ -46,7 +46,7 @@ Add the package path to `Packages/manifest.json`:
 
 ## Quick start
 
-1. Open **Tools > Haru > Networking > Auth > Auth and API Console**. In the default **MockInProcess** sandbox mode you can sign in as a guest, register or log in with email/password, upgrade a guest account, inspect decoded HS256 JWT claims, run the 3-request single-flight `401` refresh test, and verify multiplayer handshake tickets with no external server.
+1. Open **Tools > Auth > Auth and API Console**. In the default **MockInProcess** sandbox mode you can sign in as a guest, register or log in with email/password, upgrade a guest account, inspect decoded HS256 JWT claims, run the 3-request single-flight `401` refresh test, and verify multiplayer handshake tickets with no external server.
 2. Create a configuration asset via **Assets > Create > Auth > Auth Framework Config**. Choose `backendMode` (`MockInProcess`, `RestEndpoint`, or `CustomAdapter`), set `tokenStorage` (`EncryptedFile` or `InMemory`), and configure retry and refresh skew values.
 3. *(Optional)* Start the Dockerized reference backend in `Server~/` when testing against a live HTTP server:
 
