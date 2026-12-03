@@ -1,15 +1,15 @@
 using System.Threading.Tasks;
-using Haru.Auth.Components;
-using Haru.Auth.Config;
-using Haru.Auth.Core;
-using Haru.Auth.Multiplayer;
+using Auth.Components;
+using Auth.Config;
+using Auth.Core;
+using Auth.Multiplayer;
 using UnityEngine;
 
-namespace Haru.Auth.Samples.Multiplayer
+namespace Auth.Samples.Multiplayer
 {
     /// <summary>
     /// Example showing how to integrate <see cref="MultiplayerAuthBridge"/> with Netcode for GameObjects (NGO),
-    /// Mirror, or FishNet without coupling <c>Haru.Auth.Runtime</c> to any single networking package.
+    /// Mirror, or FishNet without coupling <c>Auth.Runtime</c> to any single networking package.
     /// </summary>
     /// <remarks>
     /// For NGO (<c>com.unity.netcode.gameobjects</c>), assign <see cref="CreateOutgoingConnectionPayload"/> to

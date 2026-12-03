@@ -1,11 +1,11 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
-using Haru.Auth.Core;
-using Haru.Auth.Http;
+using Auth.Core;
+using Auth.Http;
 using UnityEngine;
 
-namespace Haru.Auth.Backends
+namespace Auth.Backends
 {
     /// <summary>
     /// Configurable relative endpoint paths used by <see cref="RestAuthBackendAdapter"/>.

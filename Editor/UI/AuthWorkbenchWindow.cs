@@ -1,19 +1,19 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using Haru.Auth.Backends;
-using Haru.Auth.Config;
-using Haru.Auth.Core;
-using Haru.Auth.Engine;
-using Haru.Auth.Http;
-using Haru.Auth.Multiplayer;
-using Haru.Auth.Security;
+using Auth.Backends;
+using Auth.Config;
+using Auth.Core;
+using Auth.Engine;
+using Auth.Http;
+using Auth.Multiplayer;
+using Auth.Security;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace Haru.Auth.Editor.UI
+namespace Auth.Editor.UI
 {
     /// <summary>
     /// Four-tab UI Toolkit Editor workbench for exercising authentication flows, inspecting JWT claims,
@@ -50,7 +50,7 @@ namespace Haru.Auth.Editor.UI
         [MenuItem("Tools/Auth/Auth and API Console", false, 146)]
         public static void OpenWindow()
         {
-            var win = GetWindow<AuthWorkbenchWindow>("Haru.Auth Console");
+            var win = GetWindow<AuthWorkbenchWindow>("Auth Console");
             win.minSize = new Vector2(380, 360);
             win.Show();
         }
@@ -61,7 +61,7 @@ namespace Haru.Auth.Editor.UI
         /// <param name="config">Framework configuration asset to bind to the console session.</param>
         public static void OpenWithConfig(AuthFrameworkConfig config)
         {
-            var win = GetWindow<AuthWorkbenchWindow>("Haru.Auth Console");
+            var win = GetWindow<AuthWorkbenchWindow>("Auth Console");
             win.minSize = new Vector2(380, 360);
             win._configAsset = config;
             win.RebuildClient();
@@ -99,7 +99,7 @@ namespace Haru.Auth.Editor.UI
             titleBox.style.flexShrink = 1;
             titleBox.style.minWidth = 180;
             titleBox.style.marginRight = 8;
-            var title = new Label("Haru.Auth — Auth & API Console");
+            var title = new Label("Auth — Auth & API Console");
             title.AddToClassList("uac-title");
             var sub = new Label("Backend-Agnostic Auth Framework | Single-Flight 401 Refresh | Multiplayer Ticket Verifier");
             sub.AddToClassList("uac-subtitle");

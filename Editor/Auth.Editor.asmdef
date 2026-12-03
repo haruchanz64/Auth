@@ -1,8 +1,8 @@
 {
-    "name": "Haru.Auth.Editor",
-    "rootNamespace": "Haru.Auth.Editor",
+    "name": "Auth.Editor",
+    "rootNamespace": "Auth.Editor",
     "references": [
-        "Haru.Auth.Runtime"
+        "Auth.Runtime"
     ],
     "includePlatforms": [
         "Editor"

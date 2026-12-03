@@ -1,7 +1,7 @@
 {
   "name": "com.haruchanz64.auth",
   "version": "1.0.1",
-  "displayName": "Haru Auth",
+  "displayName": "Auth",
   "description": "Backend-agnostic Unity authentication and typed REST client with pluggable IAuthBackendAdapter, single-flight 401 refresh, multiplayer connection approval, OpenAPI 3.0 spec, and Docker server.",
   "unity": "6000.0",
   "license": "MIT",
@@ -22,12 +22,12 @@
   },
   "samples": [
     {
-      "displayName": "Haru Auth",
+      "displayName": "Auth",
       "description": "Backend-agnostic Unity authentication and typed REST client with pluggable IAuthBackendAdapter, single-flight 401 refresh, multiplayer connection approval, OpenAPI 3.0 spec, and Docker server.",
       "path": "Samples~/BackendAdapters"
     },
     {
-      "displayName": "Haru Auth",
+      "displayName": "Auth",
       "description": "Backend-agnostic Unity authentication and typed REST client with pluggable IAuthBackendAdapter, single-flight 401 refresh, multiplayer connection approval, OpenAPI 3.0 spec, and Docker server.",
       "path": "Samples~/MultiplayerAdapters"
     }

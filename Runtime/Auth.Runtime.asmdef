@@ -1,6 +1,6 @@
 {
-    "name": "Haru.Auth.Runtime",
-    "rootNamespace": "Haru.Auth",
+    "name": "Auth.Runtime",
+    "rootNamespace": "Auth",
     "references": [],
     "includePlatforms": [],
     "excludePlatforms": [],

@@ -1,4 +1,4 @@
-# Haru.Auth
+# Auth
 
 Backend-agnostic authentication, account lifecycle, and typed REST API framework for Unity. It separates HTTP transport, auth backend adapters, encrypted token storage, and Unity Multiplayer connection approval so teams can connect to a self-hosted server or BaaS (Supabase, Firebase, PlayFab, Steam, or custom APIs) without coupling gameplay or UI code to one vendor.
 
@@ -18,7 +18,7 @@ Backend-agnostic authentication, account lifecycle, and typed REST API framework
 - Unity `6000.0` or newer
 - Zero required external Unity package dependencies
 - Optional for the self-hosted reference backend in `Server~/`: Docker or Node.js `22+`
-- Optional for multiplayer networking integration: Netcode for GameObjects, Mirror, or FishNet (not required to compile `Haru.Auth.Runtime`)
+- Optional for multiplayer networking integration: Netcode for GameObjects, Mirror, or FishNet (not required to compile `Auth.Runtime`)
 
 ## Installation
 
@@ -29,7 +29,7 @@ Backend-agnostic authentication, account lifecycle, and typed REST API framework
 3. Enter:
 
 ```text
-https://github.com/haruchanz64/Haru.Auth.git
+https://github.com/haruchanz64/Auth.git
 ```
 
 ### Local package
@@ -39,7 +39,7 @@ Add the package path to `Packages/manifest.json`:
 ```json
 {
   "dependencies": {
-    "com.haruchanz64.auth": "file:../Plugins/Haru.Auth"
+    "com.haruchanz64.auth": "file:../Plugins/Auth"
   }
 }
 ```
@@ -51,13 +51,13 @@ Add the package path to `Packages/manifest.json`:
 3. *(Optional)* Start the Dockerized reference backend in `Server~/` when testing against a live HTTP server:
 
 ```bash
-cd Plugins/Haru.Auth/Server~
+cd Plugins/Auth/Server~
 cp .env.example .env
 docker compose up --build -d
 ```
 
 Set `backendMode` to `RestEndpoint`, point `baseUrl` at `http://localhost:8080`, and align `expectedIssuer`, `expectedAudience`, and `serverHs256Secret` on your server-side config asset with `Server~/.env`.
-4. Add `AccountController` (from `Haru.Auth.Components`) to a bootstrap GameObject, assign your `AuthFrameworkConfig` asset, and bind `onSignedIn`, `onSignedOut`, `onAuthError`, and `onBusyStateChanged` in the Inspector.
+4. Add `AccountController` (from `Auth.Components`) to a bootstrap GameObject, assign your `AuthFrameworkConfig` asset, and bind `onSignedIn`, `onSignedOut`, `onAuthError`, and `onBusyStateChanged` in the Inspector.
 5. Click **Open in Auth & API Console** in the `AuthFrameworkConfig` Inspector to test directly against that asset's settings.
 
 ## Core concepts
@@ -91,10 +91,10 @@ When `TokenStorageMode.EncryptedFile` is selected, `EncryptedFileTokenStore` wri
 Inject any BaaS or custom backend adapter before signing in, while keeping UI scenes bound to `AccountController`:
 
 ```csharp
-using Haru.Auth.Components;
-using Haru.Auth.Core;
-using Haru.Auth.Http;
-using Haru.Auth.Samples.Backends;
+using Auth.Components;
+using Auth.Core;
+using Auth.Http;
+using Auth.Samples.Backends;
 using UnityEngine;
 
 public sealed class AuthBootstrap : MonoBehaviour
@@ -132,8 +132,8 @@ Attach custom headers, telemetry, or request signing through `IApiInterceptor`, 
 using System;
 using System.Threading;
 using System.Threading.Tasks;
-using Haru.Auth.Core;
-using Haru.Auth.Engine;
+using Auth.Core;
+using Auth.Engine;
 using UnityEngine;
 
 public sealed class ClientVersionInterceptor : IApiInterceptor
@@ -184,10 +184,10 @@ Serialize the client ticket before connecting, and verify it on the Dedicated Se
 
 ```csharp
 using System.Threading.Tasks;
-using Haru.Auth.Components;
-using Haru.Auth.Config;
-using Haru.Auth.Core;
-using Haru.Auth.Multiplayer;
+using Auth.Components;
+using Auth.Config;
+using Auth.Core;
+using Auth.Multiplayer;
 using UnityEngine;
 
 public sealed class MatchServerAuthHandler
@@ -238,8 +238,8 @@ public sealed class MatchServerAuthHandler
 Decode JWT claims on the client for UI display without exposing a signing secret:
 
 ```csharp
-using Haru.Auth.Core;
-using Haru.Auth.Engine;
+using Auth.Core;
+using Auth.Engine;
 using UnityEngine;
 
 public static class JwtInspectionExample
@@ -262,18 +262,18 @@ public static class JwtInspectionExample
 
 | Type | Namespace | Purpose | Built-in implementation |
 | :--- | :--- | :--- | :--- |
-| `IAuthBackendAdapter` | `Haru.Auth.Core` | Translates auth, profile, account linking, and introspection operations to any backend | `RestAuthBackendAdapter` (plus Supabase and Firebase starters in `Samples~/`) |
-| `IHttpTransport` | `Haru.Auth.Core` | Dispatches raw `ApiRequest` calls and returns `HttpRawResponse` | `UnityWebRequestTransport`, `MockAuthTransport` |
-| `IApiInterceptor` | `Haru.Auth.Core` | Modifies outgoing requests or inspects incoming responses | `RequestIdInterceptor`, `BearerAuthInterceptor` |
-| `IRetryPolicy` | `Haru.Auth.Core` | Controls retry attempts and backoff delays for transient failures | `ExponentialBackoffRetryPolicy` |
-| `ITokenStore` | `Haru.Auth.Core` | Persists and clears `AuthSession` across app launches | `InMemoryTokenStore`, `EncryptedFileTokenStore` |
-| `IServerTokenValidator` | `Haru.Auth.Core` | Verifies client access tokens on a Dedicated Server or Host | `LocalHs256JwtValidator`, `RemoteIntrospectionValidator` |
-| `AuthClient` | `Haru.Auth.Engine` | High-level session manager coordinating adapter, HTTP client, refresh, and storage | `AuthClient` (including `AuthClient.CreateMock`) |
-| `ApiHttpClient` | `Haru.Auth.Http` | Typed JSON HTTP pipeline with interceptors, retries, traces, and single-flight `401` refresh | `ApiHttpClient` |
-| `AccountController` | `Haru.Auth.Components` | Drop-in `MonoBehaviour` with Inspector `UnityEvent` hooks and custom adapter injection | `AccountController` |
-| `AuthFrameworkConfig` | `Haru.Auth.Config` | ScriptableObject factory configuring backend mode, endpoints, storage, retries, and server validation | `AuthFrameworkConfig` |
-| `MultiplayerAuthBridge` | `Haru.Auth.Multiplayer` | Builds connection tickets, validates handshakes, and tracks active `clientId` to `accountId` mappings | `MultiplayerAuthBridge` |
-| `JwtUtility` | `Haru.Auth.Security` | Pure C# Base64Url encoding, JWT claims decoding, HS256 signing, and constant-time verification | `JwtUtility` |
+| `IAuthBackendAdapter` | `Auth.Core` | Translates auth, profile, account linking, and introspection operations to any backend | `RestAuthBackendAdapter` (plus Supabase and Firebase starters in `Samples~/`) |
+| `IHttpTransport` | `Auth.Core` | Dispatches raw `ApiRequest` calls and returns `HttpRawResponse` | `UnityWebRequestTransport`, `MockAuthTransport` |
+| `IApiInterceptor` | `Auth.Core` | Modifies outgoing requests or inspects incoming responses | `RequestIdInterceptor`, `BearerAuthInterceptor` |
+| `IRetryPolicy` | `Auth.Core` | Controls retry attempts and backoff delays for transient failures | `ExponentialBackoffRetryPolicy` |
+| `ITokenStore` | `Auth.Core` | Persists and clears `AuthSession` across app launches | `InMemoryTokenStore`, `EncryptedFileTokenStore` |
+| `IServerTokenValidator` | `Auth.Core` | Verifies client access tokens on a Dedicated Server or Host | `LocalHs256JwtValidator`, `RemoteIntrospectionValidator` |
+| `AuthClient` | `Auth.Engine` | High-level session manager coordinating adapter, HTTP client, refresh, and storage | `AuthClient` (including `AuthClient.CreateMock`) |
+| `ApiHttpClient` | `Auth.Http` | Typed JSON HTTP pipeline with interceptors, retries, traces, and single-flight `401` refresh | `ApiHttpClient` |
+| `AccountController` | `Auth.Components` | Drop-in `MonoBehaviour` with Inspector `UnityEvent` hooks and custom adapter injection | `AccountController` |
+| `AuthFrameworkConfig` | `Auth.Config` | ScriptableObject factory configuring backend mode, endpoints, storage, retries, and server validation | `AuthFrameworkConfig` |
+| `MultiplayerAuthBridge` | `Auth.Multiplayer` | Builds connection tickets, validates handshakes, and tracks active `clientId` to `accountId` mappings | `MultiplayerAuthBridge` |
+| `JwtUtility` | `Auth.Security` | Pure C# Base64Url encoding, JWT claims decoding, HS256 signing, and constant-time verification | `JwtUtility` |
 
 ## Included samples
 

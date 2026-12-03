@@ -2,14 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
-using Haru.Auth.Core;
-using Haru.Auth.Http;
+using Auth.Core;
+using Auth.Http;
 using UnityEngine;
 
-namespace Haru.Auth.Samples.Backends
+namespace Auth.Samples.Backends
 {
     /// <summary>
-    /// Starter IAuthBackendAdapter connecting Haru.Auth directly to Firebase Identity Toolkit REST API.
+    /// Starter IAuthBackendAdapter connecting Auth directly to Firebase Identity Toolkit REST API.
     /// Import this sample and inject it into AccountController.ConfigureCustomAdapter(...) or new AuthClient(...).
     /// </summary>
     public sealed class SampleFirebaseAuthAdapter : IAuthBackendAdapter

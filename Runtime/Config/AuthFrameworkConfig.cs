@@ -1,12 +1,12 @@
-using Haru.Auth.Backends;
-using Haru.Auth.Core;
-using Haru.Auth.Engine;
-using Haru.Auth.Http;
-using Haru.Auth.Multiplayer;
-using Haru.Auth.Security;
+using Auth.Backends;
+using Auth.Core;
+using Auth.Engine;
+using Auth.Http;
+using Auth.Multiplayer;
+using Auth.Security;
 using UnityEngine;
 
-namespace Haru.Auth.Config
+namespace Auth.Config
 {
     /// <summary>
     /// Selects how a dedicated server or host verifies client access tokens during multiplayer connection approval.
